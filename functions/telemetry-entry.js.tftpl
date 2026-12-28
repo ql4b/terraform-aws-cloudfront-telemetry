@@ -1,0 +1,7 @@
+// Entry point, appended LAST after telemetry-core.js, the pre-handlers and
+// siteHandler(event). Telemetry runs first, so requests the site handler
+// redirects or rejects are still logged. Generated from module input `waf`.
+function handler(event) {
+  telemetry(event, { waf: ${waf} });
+  return siteHandler(event);
+}
