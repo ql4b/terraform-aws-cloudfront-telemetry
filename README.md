@@ -157,7 +157,7 @@ The same core writes this payload on `x402.cloudless.sh` (since 2026-11-16), `wb
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.27.0 |
 | <a name="provider_terraform"></a> [terraform](#provider\_terraform) | n/a |
 
 ## Modules
