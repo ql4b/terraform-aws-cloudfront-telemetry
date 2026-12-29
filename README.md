@@ -4,6 +4,8 @@ Edge telemetry for a CloudFront distribution, written into the access log itself
 
 The module composes that function with your own viewer-request logic, since a behavior has a single viewer-request slot.
 
+For the whole setup around it (standard logging v2 into a partitioned S3 prefix, a Glue table with partition projection, a view and the queries it enables), see [CloudFront Access Logs as an Analytics Source](https://cloudless.sh/log/cloudfront-edge-telemetry/).
+
 ## The payload
 
 One pipe-delimited string per request, delivered as the `viewer-request-log-data` field of [CloudFront standard logging (v2)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logging.html):
@@ -134,6 +136,8 @@ SELECT
   NULLIF(split_part(element_at(f, 8), ';', 1), '-')        AS waf_bot_labels
 FROM v;
 ```
+
+A fuller view (a traffic `kind` column, the Web Bot Auth key id, WAF categories) and example queries are in [the article](https://cloudless.sh/log/cloudfront-edge-telemetry/#step-4-a-view-that-gives-it-meaning).
 
 ## What it does not do
 
