@@ -77,6 +77,28 @@ run "site_handler_and_pre_handlers_in_order" {
   }
 }
 
+run "function_name_override" {
+  command = plan
+
+  variables {
+    function_name = "ExistingSiteFunction"
+  }
+
+  assert {
+    condition     = aws_cloudfront_function.this[0].name == "ExistingSiteFunction"
+    error_message = "function_name overrides the label id."
+  }
+}
+
+run "function_name_defaults_to_label_id" {
+  command = plan
+
+  assert {
+    condition     = aws_cloudfront_function.this[0].name == "acme-site"
+    error_message = "The default name is the label id."
+  }
+}
+
 run "code_only" {
   command = plan
 
