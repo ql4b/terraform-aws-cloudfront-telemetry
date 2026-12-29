@@ -224,3 +224,5 @@ The same core writes this payload on `x402.cloudless.sh` (since 2026-11-16), `wb
 ## License
 
 Apache 2.0. See [LICENCE](LICENCE).
+
+<img src="https://ql4b.net/p.gif?s=readme&i=terraform-aws-cloudfront-telemetry" width="1" height="1" alt="">
