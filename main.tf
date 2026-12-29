@@ -54,7 +54,7 @@ resource "terraform_data" "code_guard" {
 resource "aws_cloudfront_function" "this" {
   count = local.enabled && var.create_function ? 1 : 0
 
-  name    = module.this.id
+  name    = coalesce(var.function_name, module.this.id)
   runtime = "cloudfront-js-2.0"
   comment = coalesce(var.comment, "Edge telemetry (${local.payload_version} viewer-request-log-data)${var.site_handler == null ? "" : " + site handler"}")
   publish = var.publish

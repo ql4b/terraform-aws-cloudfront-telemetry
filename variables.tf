@@ -34,6 +34,12 @@ variable "create_function" {
   description = "Create the CloudFront Function. False: only compose the code (output `code`) for a function managed elsewhere."
 }
 
+variable "function_name" {
+  type        = string
+  default     = null
+  description = "Name of the CloudFront Function. Null: the label id (`module.this.id`). Set it to adopt an existing function without renaming it: a rename replaces the function, and CloudFront cannot delete one a distribution still uses."
+}
+
 variable "comment" {
   type        = string
   default     = null
